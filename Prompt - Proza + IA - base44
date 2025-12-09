@@ -1,0 +1,74 @@
+P: Quero projetar um sistema completo de certificados digitais com as seguintes capacidades:
+
+- Criação e gestão de TEMPLATES de certificados.
+- Cada template deve permitir:
+  - Inserir imagens (ex.: logo, selo, assinatura escaneada).
+  - Gerar QR Code único para cada certificado.
+  - Definir FIELS FLEXÍVEIS (flexfields), que podem ser:
+    - Texto
+    - Número
+    - Data
+    - Assinatura (campo especial para imagem ou assinatura digital)
+- Organização de templates em PROJETOS separados (ex.: “Formação X 2025”, “Evento Y”, etc.).
+- Opção de SALVAR templates e depois reutilizá-los.
+
+- Deve existir também:
+  - Tela para GERAR certificados individuais, preenchendo manualmente os flexfields.
+  - Tela de EDIÇÃO EM MASSA, onde:
+    - Eu possa subir um arquivo Excel com colunas correspondentes aos flexfields do template.
+    - O sistema valide os dados (tipos de campo, obrigatoriedade, etc.).
+    - O sistema gere certificados em massa a partir desse Excel.
+    - O sistema permita DOWNLOAD em massa dos certificados (ex.: PDF) e, se possível, em arquivo zip.
+
+Resolva dividindo o problema em etapas, usando cadeia de pensamento estruturada. Siga este passo a passo:
+
+1. **Entendimento do Problema**
+   - Reescreva o objetivo do sistema com suas palavras.
+   - Liste os principais perfis de usuário (ex.: admin, operador, destinatário do certificado).
+
+2. **Modelagem de Requisitos**
+   - Liste os requisitos funcionais do sistema, em formato de bullet points.
+   - Liste os requisitos não funcionais (performance, segurança básica, armazenamento dos arquivos, etc.).
+
+3. **Modelagem de Dados**
+   - Defina as entidades principais (ex.: Projeto, Template, Flexfield, Certificado, Usuário).
+   - Descreva os atributos de cada entidade, indicando tipo de dado (texto, número, data, arquivo, etc.).
+   - Explique os relacionamentos entre as entidades (1:N, N:N).
+
+4. **Fluxos Principais do Sistema**
+   - Descreva passo a passo:
+     a) Fluxo para criar um novo projeto.
+     b) Fluxo para criar e salvar um template dentro de um projeto.
+     c) Fluxo para cadastrar/editar flexfields em um template.
+     d) Fluxo para gerar um certificado individual a partir de um template.
+     e) Fluxo para geração em massa de certificados via upload de Excel, incluindo:
+        - Validação do arquivo.
+        - Correspondência de colunas do Excel com flexfields.
+        - Tratamento de erros (linhas inválidas).
+        - Geração e armazenamento dos certificados.
+        - Download em massa.
+
+5. **Lógica do QR Code**
+   - Descreva como o QR Code será gerado para cada certificado (ex.: URL única por certificado com ID).
+   - Explique quais informações mínimas o QR Code deve codificar ou apontar.
+   - Sugira um formato de URL ou endpoint para validação pública do certificado.
+
+6. **Interface e Experiência do Usuário**
+   - Proponha as telas principais (nome das telas e seus elementos essenciais).
+   - Descreva como o usuário escolhe o projeto, seleciona um template e gera certificados.
+   - Inclua considerações para tornar a edição em massa simples e à prova de erros (mensagens de feedback, status de processamento, etc.).
+
+7. **Geração de Arquivos e Download**
+   - Explique, em alto nível, como seria o processo de gerar PDFs a partir de templates + dados dos flexfields.
+   - Descreva como organizar o download em massa (nome de arquivos, estrutura de pastas em zip, etc.).
+
+8. **Resumo Final**
+   - Faça um resumo em linguagem simples do funcionamento do sistema de certificados.
+   - Destaque como o sistema atende:
+     - Templates com flexfields.
+     - Projetos separados.
+     - QR Code.
+     - Upload de Excel para edição e geração em massa.
+     - Download em massa dos certificados.
+
+Apresente cada etapa de forma organizada, numerada e clara, para que eu consiga usar sua resposta como guia de implementação.
